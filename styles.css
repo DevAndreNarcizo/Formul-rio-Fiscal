@@ -1,0 +1,371 @@
+/* Importação de fontes */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Reset básico e configurações globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container principal */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Cabeçalho */
+.header {
+    background-color: #007bff;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 5px solid #0056b3;
+}
+
+
+.header-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* Formulário e seções */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-section {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    background-color: #f9f9f9;
+}
+
+.form-section__title {
+    font-size: 1.5em;
+    color: #007bff;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.form-section__sub-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #555;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* Estilos de botões */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background-color: #f8f9fa;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-light:hover {
+    background-color: #e2e6ea;
+    transform: translateY(-2px);
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Seções específicas de regimes */
+.regime-specific,
+.impostos-regime {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-left: 4px solid #007bff;
+    background-color: #e9f5ff;
+    border-radius: 6px;
+}
+
+.codigo-fiscal-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-remove-section {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+
+.btn-remove-section:hover {
+    background-color: #c82333;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    width: 44px;
+    height: 44px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563EB;
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: #2563EB;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #2563EB, #1E40AF);
+    color: white;
+    text-align: center;
+    padding: 1px 10px;
+    font-weight: 500;
+}
+
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* --- ESTILOS PARA O TOGGLE SWITCH --- */
+.toggle-switch-container {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    /* Espaçamento da seção anterior */
+    margin-bottom: 30px;
+    gap: 10px;
+    /* Espaço entre o switch e o texto */
+}
+
+/* Esconde o checkbox real */
+.toggle-switch-checkbox {
+    display: none;
+}
+
+.toggle-switch-label {
+    position: relative;
+    display: block;
+    width: 60px;
+    /* Largura total do switch */
+    height: 34px;
+    /* Altura total do switch */
+    background-color: #ccc;
+    /* Cor de fundo quando OFF */
+    border-radius: 34px;
+    cursor: pointer;
+    overflow: hidden;
+    /* Para garantir que o inner não vaze */
+    transition: background-color 0.3s;
+    flex-shrink: 0;
+    /* Impede que o switch encolha */
+}
+
+.toggle-switch-inner {
+    display: block;
+    width: 200%;
+    /* Duas vezes a largura para "OFF" e "ON" */
+    margin-left: -150%;
+    /* Começa na posição "OFF" */
+    transition: margin-left 0.3s;
+    height: 100%;
+    background-color: #28a745;
+    /* Cor de fundo quando ON (verde) */
+    border-radius: 34px;
+    /* Bordas arredondadas */
+}
+
+.toggle-switch-inner::before,
+.toggle-switch-inner::after {
+    display: block;
+    float: left;
+    width: 50%;
+    /* Metade da largura do inner */
+    height: 34px;
+    padding: 0;
+    line-height: 34px;
+    font-size: 14px;
+    color: white;
+    font-weight: bold;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.toggle-switch-inner::before {
+    padding-left: 10px;
+    background-color: #28a745;
+    /* Cor do fundo da parte ON */
+    color: #fff;
+}
+
+.toggle-switch-inner::after {
+    padding-right: 10px;
+    background-color: #ccc;
+    /* Cor do fundo da parte OFF */
+    color: #555;
+}
+
+.toggle-switch-switch {
+    display: block;
+    width: 26px;
+    /* Largura do botão do switch */
+    height: 26px;
+    /* Altura do botão do switch */
+    margin: 4px;
+    /* Margem interna para centralizar o botão */
+    background: #fff;
+    /* Cor do botão */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 28px;
+    /* Posição inicial (OFF) */
+    border-radius: 50%;
+    transition: right 0.3s;
+}
+
+/* Quando o checkbox está marcado */
+.toggle-switch-checkbox:checked+.toggle-switch-label .toggle-switch-inner {
+    margin-left: 0;
+    /* Move o inner para mostrar a parte "SIM" */
+}
+
+.toggle-switch-checkbox:checked+.toggle-switch-label .toggle-switch-switch {
+    right: 4px;
+    /* Move o botão para a direita (ON) */
+}
+
+.toggle-switch-text {
+    font-size: 1rem;
+    color: #333;
+    /* Adapte a cor e o tamanho da fonte conforme o restante do seu formulário */
+}

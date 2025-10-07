@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINDATA - Configuração de Tributação</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="Imagens/icone.ico" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-center" role="img" aria-label="Logo e título Syndata"></div>
+        <h1 class="header-title">Formulário de Fiscal de Tributação</h1>
+    </header>
+
+    <div class="container">
+        <form id="tributacaoForm" class="form" onsubmit="return false;">
+
+            <div class="form-section">
+                <legend class="form-section__title">Dados do Contribuinte</legend>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="razaoSocial">Razão Social:</label>
+                        <input type="text" id="razaoSocial" name="razaoSocial" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="cpfCnpj">CPF/CNPJ:</label>
+                        <input type="text" id="cpfCnpj" name="cpfCnpj" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="emailContribuinte">E-mail do Contribuinte:</label>
+                        <input type="email" id="emailContribuinte" name="emailContribuinte" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="telefoneContribuinte">Telefone do Contribuinte:</label>
+                        <input type="tel" id="telefoneContribuinte" name="telefoneContribuinte" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <legend class="form-section__title">Dados do Declarante</legend>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="nomeDeclarante">Nome Completo:</label>
+                        <input type="text" id="nomeDeclarante" name="nomeDeclarante" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="emailDeclarante">E-mail do Declarante:</label>
+                        <input type="email" id="emailDeclarante" name="emailDeclarante" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="nomeContador">Contador Responsável:</label>
+                        <input type="text" id="nomeContador" name="nomeContador">
+                    </div>
+                    <div class="form-field">
+                        <label for="telefoneContador">Telefone do Contador:</label>
+                        <input type="tel" id="telefoneContador" name="telefoneContador">
+                    </div>
+                </div>
+                <div class="form-group toggle-switch-container">
+                    <input type="checkbox" id="enviarParaDeclarante" name="enviarParaDeclarante"
+                        class="toggle-switch-checkbox">
+                    <label for="enviarParaDeclarante" class="toggle-switch-label">
+                        <span class="toggle-switch-inner"></span>
+                        <span class="toggle-switch-switch"></span>
+                    </label>
+                    <span class="toggle-switch-text">Enviar uma cópia do e-mail para o e-mail do declarante</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <legend class="form-section__title">Informações Fiscais</legend>
+                <div class="form-field">
+                    <label for="regimeTributario">Regime de Tributação:</label>
+                    <select id="regimeTributario" name="regimeTributario" required>
+                        <option value="">Selecione o Regime</option>
+                        <option value="mei">MEI</option>
+                        <option value="simples">Simples Nacional</option>
+                        <option value="presumido">Lucro Presumido</option>
+                        <option value="real">Lucro Real</option>
+                    </select>
+                </div>
+
+                <div id="regimeSpecificContent">
+
+                    <div id="camposMEI" class="regime-specific">
+                        <div class="form-field">
+                            <label for="cnaeMEI">CNAE:</label>
+                            <select id="cnaeMEI" name="atividade"></select>
+                        </div>
+                    </div>
+
+                    <div id="camposSimples" class="regime-specific">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="aliquotaSimples">Alíquota Efetiva (%):</label>
+                                <input type="number" id="aliquotaSimples" name="aliquotaSimples" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <p>Se emitir Nota de Serviço informar abaixo o CNAE</p>
+                            <label for="atividadeSimples">CNAE:</label>
+                            <select id="atividadeSimples" name="atividade"></select>
+                        </div>
+                    </div>
+
+                    <div id="camposPresumido" class="regime-specific">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="percentualPresuncao">Percentual de Presunção (%):</label>
+                                <input type="number" id="percentualPresuncao" name="percentualPresuncao" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-section">
+                <legend class="form-section__title">Configuração de Impostos</legend>
+
+                <div id="impostosMEI" class="impostos-regime">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="baseICMSDentroMEI">Base de ICMS Dentro Estado (%)</label>
+                            <input type="number" id="baseICMSDentroMEI" name="baseICMSDentroMEI" step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaICMSDentroMEI">Alíquota de ICMS Dentro (%)</label>
+                            <input type="number" id="aliquotaICMSDentroMEI" name="aliquotaICMSDentroMEI" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="baseICMSForaMEI">Base de ICMS Fora Estado (%)</label>
+                            <input type="number" id="baseICMSForaMEI" name="baseICMSForaMEI" step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaICMSForaMEI">Alíquota de ICMS Fora (%)</label>
+                            <input type="number" id="aliquotaICMSForaMEI" name="aliquotaICMSForaMEI" step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="impostosSimples" class="impostos-regime">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="baseICMSDentroSimples">Base de ICMS Dentro (%)</label>
+                            <input type="number" id="baseICMSDentroSimples" name="baseICMSDentroSimples" step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaICMSDentroSimples">Alíquota de ICMS Dentro (%)</label>
+                            <input type="number" id="aliquotaICMSDentroSimples" name="aliquotaICMSDentroSimples"
+                                step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="baseICMSForaSimples">Base de ICMS Fora (%)</label>
+                            <input type="number" id="baseICMSForaSimples" name="baseICMSForaSimples" step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaICMSForaSimples">Alíquota de ICMS Fora (%)</label>
+                            <input type="number" id="aliquotaICMSForaSimples" name="aliquotaICMSForaSimples"
+                                step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reducaoBCSaidaSimples">Redução da BC Saída (%)</label>
+                            <input type="number" id="reducaoBCSaidaSimples" name="reducaoBCSaidaSimples" step="0.01">
+                        </div>
+                        <div class="form-field csosn-cst-regime csosn-simples">
+                            <label for="cstSaidaSimples">CSOSN Saída:</label>
+                            <select id="cstSaidaSimples" name="cstSaidaSimples"></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="aliquotaPisSaidaSimples">Alíquota PIS Saída (%)</label>
+                            <input type="number" id="aliquotaPisSaidaSimples" name="aliquotaPisSaidaSimples"
+                                step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaCofinsSaidaSimples">Alíquota COFINS Saída (%)</label>
+                            <input type="number" id="aliquotaCofinsSaidaSimples" name="aliquotaCofinsSaidaSimples"
+                                step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field csosn-cst-regime csosn-simples">
+                            <label for="cstEntradaSimples">CSOSN Entrada:</label>
+                            <select id="cstEntradaSimples" name="cstEntradaSimples"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaPisEntradaSimples">Alíquota PIS Entrada (%)</label>
+                            <input type="number" id="aliquotaPisEntradaSimples" name="aliquotaPisEntradaSimples"
+                                step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="aliquotaCofinsEntradaSimples">Alíquota COFINS Entrada (%)</label>
+                            <input type="number" id="aliquotaCofinsEntradaSimples" name="aliquotaCofinsEntradaSimples"
+                                step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="impostosPresumidoReal" class="impostos-regime">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="baseICMSDentroPresumidoReal">Base de ICMS Dentro (%)</label>
+                            <input type="number" id="baseICMSDentroPresumidoReal" name="baseICMSDentroPresumidoReal"
+                                step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaICMSDentroPresumidoReal">Alíquota de ICMS Dentro (%)</label>
+                            <input type="number" id="aliquotaICMSDentroPresumidoReal"
+                                name="aliquotaICMSDentroPresumidoReal" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="baseICMSForaPresumidoReal">Base de ICMS Fora (%)</label>
+                            <input type="number" id="baseICMSForaPresumidoReal" name="baseICMSForaPresumidoReal"
+                                step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaICMSForaPresumidoReal">Alíquota de ICMS Fora (%)</label>
+                            <input type="number" id="aliquotaICMSForaPresumidoReal" name="aliquotaICMSForaPresumidoReal"
+                                step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reducaoBCSaidaPresumidoReal">Redução da BC Saída (%)</label>
+                            <input type="number" id="reducaoBCSaidaPresumidoReal" name="reducaoBCSaidaPresumidoReal"
+                                step="0.01">
+                        </div>
+                        <div class="form-field csosn-cst-regime cst-presumido-real" style="display: none;">
+                            <label for="cstSaidaPresumidoReal">CST Saída:</label>
+                            <select id="cstSaidaPresumidoReal" name="cstSaidaPresumidoReal"></select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="aliquotaPisSaidaPresumidoReal">Alíquota PIS Saída (%)</label>
+                            <input type="number" id="aliquotaPisSaidaPresumidoReal" name="aliquotaPisSaidaPresumidoReal"
+                                step="0.01">
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaCofinsSaidaPresumidoReal">Alíquota COFINS Saída (%)</label>
+                            <input type="number" id="aliquotaCofinsSaidaPresumidoReal"
+                                name="aliquotaCofinsSaidaPresumidoReal" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field csosn-cst-regime cst-presumido-real" style="display: none;">
+                            <label for="cstEntradaPresumidoReal">CST Entrada:</label>
+                            <select id="cstEntradaPresumidoReal" name="cstEntradaPresumidoReal"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="aliquotaPisEntradaPresumidoReal">Alíquota PIS Entrada (%)</label>
+                            <input type="number" id="aliquotaPisEntradaPresumidoReal"
+                                name="aliquotaPisEntradaPresumidoReal" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="aliquotaCofinsEntradaPresumidoReal">Alíquota COFINS Entrada (%)</label>
+                            <input type="number" id="aliquotaCofinsEntradaPresumidoReal"
+                                name="aliquotaCofinsEntradaPresumidoReal" step="0.01">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="codigosFiscais" class="form-section">
+                <legend class="form-section__title">Códigos Fiscais de Venda</legend>
+                <div id="codigosContainer">
+                </div>
+                <button type="button" class="btn btn-secondary" id="addFiscalCodeBtn"><i class="fas fa-plus"></i>
+                    Adicionar Nova Tributação</button>
+            </div>
+
+            <div class="form-section">
+                <legend class="form-section__title">Configurações para Notas Fiscais</legend>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="ambienteNFe">Ambiente NFe:</label>
+                        <select id="ambienteNFe" name="ambienteNFe">
+                            <option value="1">Produção</option>
+                            <option value="2">Homologação</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="serieNFe">Série NFe:</label>
+                        <input type="text" id="serieNFe" name="serieNFe">
+                    </div>
+                    <div class="form-field">
+                        <label for="ultimaNumeracaoNFe">Última Numeração NFe:</label>
+                        <input type="number" id="ultimaNumeracaoNFe" name="ultimaNumeracaoNFe">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="serieNFC">Série NFC:</label>
+                        <input type="text" id="serieNFC" name="serieNFC">
+                    </div>
+                    <div class="form-field">
+                        <label for="ultimaNumeracaoNFC">Última Numeração NFC:</label>
+                        <input type="number" id="ultimaNumeracaoNFC" name="ultimaNumeracaoNFC">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="serieNFS">Série NFS:</label>
+                        <input type="text" id="serieNFS" name="serieNFS">
+                    </div>
+                    <div class="form-field">
+                        <label for="ultimaNumeracaoNFS">Última Numeração NFS:</label>
+                        <input type="number" id="ultimaNumeracaoNFS" name="ultimaNumeracaoNFS">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <legend class="form-section__title">Anexos e Observações</legend>
+                <div class="form-field">
+                    <label for="certificadoDigital">Certificado Digital:</label>
+                    <input type="file" id="certificadoDigital" name="certificadoDigital" accept=".pfx,.p12">
+                </div>
+                <div class="form-field">
+                    <label for="senhacertificado">Senha Certificado:</label>
+                    <input type="text" id="senhacertificado" name="senhacertificado">
+                </div>
+                <div class="form-field">
+                    <label for="observacoes">Observações:</label>
+                    <textarea id="observacoes" name="observacoes" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="btn btn-light" id="generatePDFBtn"><i class="fas fa-file-pdf"></i> Gerar
+                    PDF</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn"><i class="fas fa-paper-plane"></i> Enviar
+                    Formulário</button>
+            </div>
+        </form>
+    </div>
+
+    <template id="templateUnificada">
+        <div class="form-section sub-section">
+            <div class="form-field">
+                <label for="nomeTributacao">Nome da Tributação:</label>
+                <input type="text" id="nomeTributacao" name="nomeTributacao">
+            </div>
+            <br>
+
+            <div class="form-section__sub-title">CFOP de Venda Dentro do Estado</div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="cfopVendaDentroContribuinte">Venda Dentro Estado (Contribuinte)</label>
+                    <select id="cfopVendaDentroContribuinte" name="cfopVendaDentroContribuinte"></select>
+                </div>
+                <div class="form-field">
+                    <label for="cfopVendaDentroNaoContribuinte">Venda Dentro Estado (Não Contribuinte)</label>
+                    <select id="cfopVendaDentroNaoContribuinte" name="cfopVendaDentroNaoContribuinte"></select>
+                </div>
+                <div class="form-field">
+                    <label for="cfopVendaDentroRevendedor">Venda Dentro Estado (Revendedor)</label>
+                    <select id="cfopVendaDentroRevendedor" name="cfopVendaDentroRevendedor"></select>
+                </div>
+            </div>
+            <br>
+
+            <div class="form-section__sub-title">CFOP de Venda Fora do Estado</div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="cfopVendaForaContribuinte">Venda Fora Estado (Contribuinte)</label>
+                    <select id="cfopVendaForaContribuinte" name="cfopVendaForaContribuinte"></select>
+                </div>
+                <div class="form-field">
+                    <label for="cfopVendaForaNaoContribuinte">Venda Fora Estado (Não Contribuinte)</label>
+                    <select id="cfopVendaForaNaoContribuinte" name="cfopVendaForaNaoContribuinte"></select>
+                </div>
+                <div class="form-field">
+                    <label for="cfopVendaForaRevendedor">Venda Fora Estado (Revendedor)</label>
+                    <select id="cfopVendaForaRevendedor" name="cfopVendaForaRevendedor"></select>
+                </div>
+            </div>
+            <br>
+
+            <div class="form-section__sub-title">CSOSN / CST de Saída</div>
+            <div class="form-row">
+                <div class="form-field cst-dynamic-group">
+                    <label for="csosnCstContribuinte">CSOSN/CST Venda para Contribuinte</label>
+                    <select id="csosnCstContribuinte" name="csosnCstContribuinte"></select>
+                </div>
+                <div class="form-field cst-dynamic-group">
+                    <label for="csosnCstNaoContribuinte">CSOSN/CST Venda para Não Contribuinte</label>
+                    <select id="csosnCstNaoContribuinte" name="csosnCstNaoContribuinte"></select>
+                </div>
+                <div class="form-field cst-dynamic-group">
+                    <label for="csosnCstRevendedor">CSOSN/CST Venda para Revendedor ST</label>
+                    <select id="csosnCstRevendedor" name="csosnCstRevendedor"></select>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <footer>
+        <div class="social-icons">
+            <a href="https://www.syndata.com.br/" target="_blank" aria-label="Website"><i class="fas fa-globe"></i></a>
+            <a href="https://www.instagram.com/syndatasistemas/" target="_blank" aria-label="Instagram"><i
+                    class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/syndata" target="_blank" aria-label="Facebook"><i
+                    class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/company/syndatasistemas" target="_blank" aria-label="LinkedIn"><i
+                    class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@syndatasistemas28" target="_blank" aria-label="YouTube"><i
+                    class="fab fa-youtube"></i></a>
+            <a href="https://goo.gl/maps/S2XnTKfm8fnHR8DF6" target="_blank" aria-label="Localização"><i
+                    class="fas fa-map-marker-alt"></i></a>
+            <a href="https://api.whatsapp.com/send?phone=556239450338&Ola%2C%20necessito%20de%20suporte%20tecnico."
+                target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="footer-info">(62) 3945-0338 | Central de Atendimento</p>
+        <p> Syndata Sistemas </p>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
